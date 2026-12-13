@@ -1,28 +1,88 @@
-.projects {
-    h2 {
-      font-size: 2.5rem;
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      .project {
-        img {
-          width: 100%;
-          height: 150px;
-          object-fit: cover;
-          border-radius: 8px;
-          margin-bottom: 1rem;
-        }
-        h3 {
-          font-size: 1.3rem;
-          margin-bottom: 0.5rem;
-        }
-        p {
-          color: #555;
-        }
-      }
-    }
+:host {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+
+.index {
+  position: absolute !important;
+  top: -0.18em;
+  right: 0.12em;
+  font-size: clamp(7rem, 16vw, 11rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: translate 0.6s var(--ease), opacity 0.4s ease;
+}
+
+.card:hover .index {
+  translate: -8px 8px;
+  opacity: 1;
+  -webkit-text-stroke-color: rgba(var(--glow), 0.8);
+}
+
+.kind {
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--glow), 0.35);
+  font-size: 0.74rem;
+  color: var(--a1);
+}
+
+h3 {
+  margin-top: 4.5rem;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+}
+
+p {
+  margin-top: 0.8rem;
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    color: var(--a1);
+    transition: transform 0.3s var(--ease);
   }
+}
+
+.card:hover .open svg {
+  transform: translate(4px, -4px);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    min-height: 260px;
+  }
+}

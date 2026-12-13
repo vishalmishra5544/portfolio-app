@@ -1,39 +1,79 @@
-.education {
-    h2 {
-      font-size: 2.5rem;
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    .edu-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 2rem;
-      img {
-        width: 80px;
-        height: 80px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-right: 1.5rem;
-      }
-      .details {
-        flex: 1;
-        h3 {
-          font-size: 1.5rem;
-          margin-bottom: 0.5rem;
-        }
-        p {
-          color: #555;
-          margin: 0.5rem 0;
-        }
-      }
-    }
-    @media (max-width: 768px) {
-      .edu-item {
-        flex-direction: column;
-        text-align: center;
-        img {
-          margin: 0 0 1rem;
-        }
-      }
-    }
+:host {
+  display: block;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.2rem, 2.6vw, 1.7rem) clamp(1.2rem, 3vw, 2rem);
+}
+
+.logo {
+  width: 104px;
+  height: 104px;
+}
+
+@media (max-width: 720px) {
+  .logo {
+    width: 76px;
+    height: 76px;
   }
+}
+
+h3 {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+}
+
+p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.years {
+  font-size: 0.82rem;
+  color: var(--a1);
+  white-space: nowrap;
+}
+
+.score {
+  min-width: 8.5rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 720px) {
+  .card {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0.9rem;
+  }
+
+  .years {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .score {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+}

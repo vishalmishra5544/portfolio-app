@@ -1,24 +1,25 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate, stagger, query } from '@angular/animations';
+import { UiService } from '../../core/ui.service';
+import { CONTACTS, PROFILE } from '../../data/portfolio.data';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { TiltDirective } from '../../shared/tilt.directive';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule],
+  imports: [RevealDirective, TiltDirective],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss'],
-  animations: [
-    trigger('gridAnimation', [
-      transition('* => *', [
-        query('.contact-item', [
-          style({ opacity: 0, transform: 'translateY(20px)' }),
-          stagger(100, [
-            animate('0.4s ease-out', style({ opacity: 1, transform: 'translateY(0)' })),
-          ]),
-        ], { optional: true }),
-      ]),
-    ]),
-  ],
 })
-export class ContactComponent {}
+export class ContactComponent {
+  readonly profile = PROFILE;
+  readonly contacts = CONTACTS;
+  readonly year = new Date().getFullYear();
+
+  constructor(readonly ui: UiService) {}
+
+  toTop(event: Event): void {
+    event.preventDefault();
+    this.ui.scrollTo('home');
+  }
+}

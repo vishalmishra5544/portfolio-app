@@ -1,266 +1,199 @@
-.career {
-  padding: 4rem 1rem;
-  background: #f8f9fa;
-  min-height: 100vh;
+:host {
+  display: block;
+}
 
-  h2 {
-    font-size: 2.5rem;
-    text-align: center;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.company {
+  position: sticky;
+  top: 6.5rem;
+  padding: 1.8rem;
+
+  .logo {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 1.2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--a1);
+  }
+
+  dl {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  dd {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+}
+
+.roles {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-left: 2.6rem;
+}
+
+.rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 7px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+
+  i {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, var(--a1), var(--a2), var(--a3));
+    transform: scaleY(var(--progress, 0));
+    transform-origin: top;
+  }
+}
+
+.role {
+  position: relative;
+
+  .node {
+    position: absolute;
+    top: 2rem;
+    left: -2.6rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--a2);
+    z-index: 1;
+
+    &.live {
+      border-color: var(--a1);
+      background: var(--a1);
+      animation: ping 2s ease-out infinite;
+    }
+  }
+
+  .card {
+    padding: clamp(1.3rem, 3vw, 2rem);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .date {
+    font-size: 0.8rem;
+    color: var(--a1);
+  }
+
+  .now {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--grad);
+    color: var(--on-grad);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
     margin-bottom: 1rem;
-    color: #1a2b49;
   }
 
-  .career-wrapper {
+  ul {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  li {
     position: relative;
-    max-width: 800px;
-    margin: 0 auto;
-    min-height: 100vh;
+    padding-left: 1.4rem;
+    color: var(--muted);
+    font-size: 0.96rem;
 
-    .timeline-line {
+    &::before {
+      content: '';
       position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 100%;
-      background: #e9ecef;
-      z-index: 1;
-
-      .progress-bar {
-        width: 100%;
-        height: 0;
-        background: linear-gradient(180deg, #00b7ff, #ff6b6b);
-        transition: height 0.5s ease-out;
-      }
-    }
-
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 5rem;
-      padding: 2rem 0;
-      position: relative;
-      z-index: 2;
-
-      .timeline-item {
-        position: relative;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        &.visible {
-          opacity: 1;
-
-          .milestone-dot {
-            animation: pulse 1.5s infinite;
-          }
-        }
-
-        .milestone {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          margin-bottom: 1rem;
-
-          .milestone-dot {
-            width: 16px;
-            height: 16px;
-            background: #00b7ff;
-            border-radius: 50%;
-            box-shadow: 0 0 10px rgba(0, 183, 255, 0.5);
-            z-index: 3;
-          }
-
-          .milestone-connector {
-            display: block;
-            position: absolute;
-            left: 50%;
-            top: 16px;
-            width: 2px;
-            height: calc(100% - 16px + 5rem);
-            background: #00b7ff;
-            transform: translateX(-50%);
-            z-index: 2;
-
-            &.hidden {
-              display: none;
-            }
-          }
-
-          .milestone-date {
-            font-size: 0.9rem;
-            color: #1a2b49;
-            margin-top: 0.5rem;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 0.3rem 0.6rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            z-index: 3;
-          }
-        }
-
-        .card {
-          width: 800px;
-          min-height: 200px;
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-          padding: 1.5rem;
-          display: flex;
-          align-items: center;
-          position: relative;
-          z-index: 4;
-
-          .card-content {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-
-            .card-header {
-              display: flex;
-              align-items: center;
-              gap: 1rem;
-              margin-bottom: 1rem;
-
-              img {
-                width: 80px;
-                height: 80px;
-                border-radius: 50%;
-                object-fit: cover;
-                border: 3px solid #00b7ff;
-              }
-
-              h3 {
-                font-size: 1.4rem;
-                color: #1a2b49;
-                margin: 0;
-              }
-            }
-
-            .card-body {
-              ul {
-                list-style-type: disc;
-                padding-left: 1.5rem;
-                margin: 0.5rem 0;
-
-                li {
-                  font-size: 0.95rem;
-                  color: #6c757d;
-                  margin-bottom: 0.5rem;
-                  line-height: 1.5;
-                }
-              }
-            }
-          }
-
-          &:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-          }
-        }
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    padding: 2rem 1rem;
-
-    .career-wrapper {
-      .timeline-line {
-        left: 30px;
-        transform: none;
-      }
-
-      .timeline {
-        gap: 4rem;
-
-        .timeline-item {
-          align-items: flex-start;
-
-          .milestone {
-            position: relative;
-            left: 0;
-            align-items: flex-start;
-            flex-direction: row;
-            height: 20px;
-
-            .milestone-dot {
-              width: 12px;
-              height: 12px;
-              position: absolute;
-              left: 23px; // Adjusted from 24px to 23px (moved 0.1mm left for better centering)
-              top: 4px; // Vertically center the dot (20px - 12px/2)
-            }
-
-            .milestone-connector {
-              left: 30px;
-              top: 16px;
-              height: calc(100% - 12px + 4rem);
-              transform: none;
-            }
-
-            .milestone-date {
-              font-size: 0.8rem;
-              margin-left: 50px;
-              margin-top: 0;
-              line-height: 12px; // Adjusted to match the dot height for better vertical alignment
-              padding: 0.2rem 0.6rem; // Reduced padding to minimize vertical offset
-            }
-          }
-
-          .card {
-            width: calc(100% - 60px);
-            min-height: 220px;
-            padding: 1rem;
-            flex-direction: column;
-            align-items: flex-start;
-            margin-left: 50px;
-            z-index: 4;
-
-            .card-content {
-              width: 100%;
-
-              .card-header {
-                img {
-                  width: 60px;
-                  height: 60px;
-                }
-
-                h3 {
-                  font-size: 1.2rem;
-                }
-              }
-
-              .card-body {
-                ul {
-                  li {
-                    font-size: 0.9rem;
-                  }
-                }
-              }
-            }
-
-            &:hover {
-              transform: none;
-            }
-          }
-        }
-      }
+      left: 0;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--a2);
+      rotate: 45deg;
     }
   }
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(0, 183, 255, 0.7);
+@keyframes ping {
+  from {
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.7);
   }
-  70% {
-    box-shadow: 0 0 0 10px rgba(0, 183, 255, 0);
+  to {
+    box-shadow: 0 0 0 14px rgba(94, 234, 212, 0);
   }
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 183, 255, 0);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .company {
+    position: relative;
+    top: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.1rem;
+    align-items: center;
+    padding: 1.3rem;
+
+    .logo {
+      grid-row: span 2;
+      margin: 0;
+    }
+
+    dl {
+      display: none;
+    }
+  }
+
+  .roles {
+    padding-left: 2rem;
+  }
+
+  .role .node {
+    left: -2rem;
   }
 }

@@ -17,19 +17,19 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "assets": [
-              "src/favicon.ico",
-              "src/assets"
-            ],
             "outputPath": "dist/portfolio-app",
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "prerender": true,
+            "ssr": false,
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
-            "assets": ["src/favicon.ico", "src/assets"],
+            "assets": [{ "glob": "**/*", "input": "public", "output": "/" }, "src/assets"],
             "styles": ["src/styles.scss"],
             "scripts": []
           },
+          "defaultConfiguration": "production",
           "configurations": {
             "production": {
               "budgets": [

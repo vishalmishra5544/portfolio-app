@@ -1,18 +1,15 @@
 import { Component } from '@angular/core';
-import { trigger, transition, style, animate } from '@angular/animations';
+import { PROJECTS } from '../../data/portfolio.data';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { TiltDirective } from '../../shared/tilt.directive';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
+  imports: [RevealDirective, TiltDirective],
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss'],
-  animations: [
-    trigger('cardAnimation', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'scale(0.95)' }),
-        animate('0.4s ease-out', style({ opacity: 1, transform: 'scale(1)' })),
-      ]),
-    ]),
-  ],
 })
-export class ProjectsComponent {}
+export class ProjectsComponent {
+  readonly projects = PROJECTS;
+}
