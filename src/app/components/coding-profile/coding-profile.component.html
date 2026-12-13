@@ -1,65 +1,25 @@
-<section class="coding-profile">
-  <h2>My Coding Profiles</h2>
-  <div class="profile-grid">
-    <div class="profile card" #profileCard
-         [@cardHover]="hoverStates[1] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(1, true)"
-         (mouseleave)="setHoverState(1, false)"
-         (touchstart)="setHoverState(1, true)"
-         (touchend)="setHoverState(1, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/gfglogo.jpg" alt="GeeksForGeeks" class="spin-on-hover">
-      </div>
-      <h3><a href="https://www.geeksforgeeks.org/user/vishalmishra5544/" target="_blank" >GeeksForGeeks</a></h3>
-      <p>Max Contest rating 1733.Ranked top 2 in institute level ranking.</p>
-    </div>
-    <div class="profile card" #profileCard
-         [@cardHover]="hoverStates[2] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(2, true)"
-         (mouseleave)="setHoverState(2, false)"
-         (touchstart)="setHoverState(2, true)"
-         (touchend)="setHoverState(2, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/codeforceslogo.png" alt="Codeforces" class="spin-on-hover">
-      </div>
-      <h3><a href="https://codeforces.com/profile/vishalmishra5544" target = "_blank">Codeforces</a></h3>
-      <p>Max Contest Rating of 935.</p>
-    </div>
-    <div class="profile card" #profileCard
-         [@cardHover]="hoverStates[4] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(4, true)"
-         (mouseleave)="setHoverState(4, false)"
-         (touchstart)="setHoverState(4, true)"
-         (touchend)="setHoverState(4, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/hackerranklogo.png" alt="HackerRank" class="spin-on-hover">
-      </div>
-      <h3><a href="https://www.hackerrank.com/profile/vishalmishra5544" target="_blank">HackerRank</a></h3>
-      <p>5⭐ in Problem Solving in C++,Java.</p>
-    </div>
-    <div class="profile card" #profileCard
-         [@cardHover]="hoverStates[0] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(0, true)"
-         (mouseleave)="setHoverState(0, false)"
-         (touchstart)="setHoverState(0, true)"
-         (touchend)="setHoverState(0, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/leetcodelogo.png" alt="LeetCode" class="spin-on-hover">
-      </div>
-      <h3><a href="https://leetcode.com/u/vishal_mishra5/" target="_blank">LeetCode</a></h3>
-      <p>Max Contest rating 1488.</p>
-    </div> 
-    <div class="profile card" #profileCard
-         [@cardHover]="hoverStates[3] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(3, true)"
-         (mouseleave)="setHoverState(3, false)"
-         (touchstart)="setHoverState(3, true)"
-         (touchend)="setHoverState(3, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/codecheflogo.jpg" alt="CodeChef" class="spin-on-hover">
-      </div>
-      <h3><a href="https://www.codechef.com/users/vishal_mishra5" target="_blank">CodeChef</a></h3>
-      <p>Max Contest rating 1281.</p>
-    </div>    
-  </div>    
+<section id="coding-profile" class="section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><i>$</i> ./coding-profiles --stats</span>
+    <h2>My <em>Coding Profiles</em></h2>
+  </header>
+
+  <div class="grid">
+    @for (profile of profiles; track profile.name; let i = $index) {
+      <a class="card" [href]="profile.url" target="_blank" rel="noopener" [appTilt]="6" [appReveal]="i * 80">
+        <div class="top">
+          <span class="logo"><img [src]="'assets/images/' + profile.img" [alt]="profile.name" loading="lazy" /></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </div>
+        <strong>
+          <span [appCountUp]="profile.metric.value"></span>{{ profile.metric.suffix }}
+        </strong>
+        <span class="label mono">{{ profile.metric.label }}</span>
+        <h3>{{ profile.name }}</h3>
+        <p>{{ profile.description }}</p>
+      </a>
+    }
+  </div>
 </section>

@@ -1,18 +1,15 @@
 import { Component } from '@angular/core';
-import { trigger, transition, style, animate } from '@angular/animations';
+import { EDUCATION } from '../../data/portfolio.data';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { TiltDirective } from '../../shared/tilt.directive';
 
 @Component({
   selector: 'app-education',
   standalone: true,
+  imports: [RevealDirective, TiltDirective],
   templateUrl: './education.component.html',
   styleUrls: ['./education.component.scss'],
-  animations: [
-    trigger('cardAnimation', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'scale(0.95)' }),
-        animate('0.4s ease-out', style({ opacity: 1, transform: 'scale(1)' })),
-      ]),
-    ]),
-  ],
 })
-export class EducationComponent {}
+export class EducationComponent {
+  readonly education = EDUCATION;
+}

@@ -1,136 +1,63 @@
-.interests {
-  padding: 4rem 1rem;
-  background: #f8f9fa;
-  min-height: 100vh;
+:host {
+  display: block;
+}
 
-  h2 {
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #1a2b49;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  min-height: 270px;
+}
+
+.logo {
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  margin-bottom: 1.6rem;
+  transition: rotate 0.6s var(--ease), scale 0.6s var(--ease);
+}
+
+.card:hover .logo {
+  rotate: -8deg;
+  scale: 1.08;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.count {
+  position: absolute !important;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .interest-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    padding: 0 1rem;
-
-    .interest {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-      opacity: 0;
-      transform: scale(0.8) rotate(-5deg);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-
-      &.visible {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-        animation: bounceIn 0.7s ease-out;
-      }
-
-      .image-wrapper {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        height: 120px;
-        margin-bottom: 1.5rem;
-      }
-
-      img {
-        width: 100px;
-        height: 100px;
-        border-radius: 8px;
-        border: 2px solid #00b7ff;
-        transition: transform 0.5s ease;
-      }
-
-      img.spin-on-hover {
-        transition: transform 0.5s ease;
-      }
-
-      &[hover] img.spin-on-hover,
-      &:hover img.spin-on-hover {
-        animation: spin 0.5s ease-in-out;
-      }
-
-      h3 {
-        font-size: 1.3rem;
-        margin-bottom: 0.5rem;
-        color: #1a2b49;
-        text-align: center;
-      }
-
-      p {
-        color: #555;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        text-align: center;
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    padding: 2rem 1rem;
-
-    h2 {
-      font-size: 2rem;
-    }
-
-    .interest-grid {
-      gap: 1.5rem;
-
-      .interest {
-        padding: 1rem;
-
-        .image-wrapper {
-          height: 100px;
-          margin-bottom: 1rem;
-        }
-
-        img {
-          width: 80px;
-          height: 80px;
-        }
-
-        h3 {
-          font-size: 1.2rem;
-        }
-
-        p {
-          font-size: 0.9rem;
-        }
-      }
-    }
+  .card {
+    min-height: 0;
   }
 }
 
-@keyframes bounceIn {
-  0% {
-    transform: scale(0.8) rotate(-5deg);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.1) rotate(2deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

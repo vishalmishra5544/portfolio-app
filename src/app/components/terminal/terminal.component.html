@@ -1,0 +1,40 @@
+<div class="terminal mono" (click)="focus()">
+  <div class="bar" aria-hidden="true">
+    <i></i><i></i><i></i>
+    <span>bash — vishal&#64;portfolio</span>
+  </div>
+
+  <div class="body" #body>
+    @if (showIntro()) {
+      <p aria-hidden="true"><span class="ps1">vishal&#64;portfolio</span>:<span class="dir">~</span>$ whoami</p>
+      <p class="out" aria-hidden="true"><span #typed>{{ firstLine }}</span><span class="caret"></span></p>
+      <p class="hint">Type <b>help</b> and press Enter to explore.</p>
+    }
+
+    <div role="log" aria-live="polite">
+      @for (line of lines(); track $index) {
+        @if (line.kind === 'cmd') {
+          <p><span class="ps1">vishal&#64;portfolio</span>:<span class="dir">~</span>$ {{ line.text }}</p>
+        } @else {
+          <p [class]="line.kind">{{ line.text }}</p>
+        }
+      }
+    </div>
+
+    <label class="prompt">
+      <span><span class="ps1">vishal&#64;portfolio</span>:<span class="dir">~</span>$</span>
+      <input
+        #input
+        type="text"
+        aria-label="Terminal command"
+        placeholder="help"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        (keydown)="onKey($event)"
+      />
+    </label>
+  </div>
+</div>

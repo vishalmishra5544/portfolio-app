@@ -1,27 +1,22 @@
-<section class="education">
-    <h2>My Education</h2>
-    <div class="edu-item card" @cardAnimation>
-      <img src="assets/images/university.jpg" alt="University">
-      <div class="details">
-        <h3>B.E. Computer Engineering</h3>
-        <p><strong>Atharva College, Mumbai</strong> | 2019-2023</p>
-        <p>GPA: 9.6/10</p>
-      </div>
-    </div>
-    <div class="edu-item card" @cardAnimation>
-      <img src="assets/images/college.jpg" alt="College">
-      <div class="details">
-        <h3>H.S.C. (12th)</h3>
-        <p><strong>Navneet Jr. College, Mumbai</strong> | 2018-2019</p>
-        <p>79.38%</p>
-      </div>
-    </div>
-    <div class="edu-item card" @cardAnimation>
-      <img src="assets/images/school.jpg" alt="School">
-      <div class="details">
-        <h3>S.S.C. (10th)</h3>
-        <p><strong>Manav Mandir High School, Mumbai</strong> | 2016-2017</p>
-        <p>93.20%</p>
-      </div>
-    </div>
-  </section>
+<section id="education" class="section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><i>$</i> cat education.md</span>
+    <h2>My <em>Education</em></h2>
+  </header>
+
+  <div class="list">
+    @for (item of education; track item.degree; let i = $index) {
+      <article class="card" [appTilt]="0" [appReveal]="i * 100">
+        <span class="logo"><img [src]="'assets/images/' + item.img" [alt]="item.alt" loading="lazy" /></span>
+        <div class="details">
+          <h3>{{ item.degree }}</h3>
+          <p>
+            <strong>{{ item.school }}</strong>
+          </p>
+        </div>
+        <span class="years mono">{{ item.years }}</span>
+        <span class="score">{{ item.score }}</span>
+      </article>
+    }
+  </div>
+</section>

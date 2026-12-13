@@ -1,49 +1,112 @@
-<section class="resume-section" @fadeSlideIn>
-  <div class="resume-content card">
-    <div class="profile">
-      <img src="assets/images/profile.jpg" alt="Vishal Mishra" class="profile-img">
-      <div class="profile-text">
-        <h2><a routerLink="/">Vishal Mishra</a></h2>
-        <h3>Software Engineer & AI/ML Enthusiast</h3>
-        <p>
-          I’m a Software Engineer with a knack for crafting scalable, cutting-edge solutions 🧑‍💻, backed by solid experience in modern tech stacks. I bring a strong foundation 🚀 in Core Computer Science, System Design, Data Structures, and Algorithms, paired with a growing expertise in AI/ML 🤖. Oh, and I secured AIR 3112 in GATE-CS-2022 during my third year of Computer Engineering 💪. Stick around, explore my repos 📂, and let’s geek out over code together! 🤝
-        </p>
-        <div class="resume-links">
-          <a href="assets/pdf/Vishal_Mishra_Resume_2025.pdf" download class="btn">Download Resume</a>
-          <a href="https://linkedin.com/in/vishal-mishra-30219917a" target="_blank" class="btn">LinkedIn</a>
-          <a href="https://github.com/vishalmishra5544" target="_blank" class="btn">GitHub</a>
-        </div>
+<section id="home" class="hero">
+  <div class="hero-grid">
+    <div class="intro">
+      <p class="eyebrow mono">{{ profile.role }}</p>
+
+      <h1 [attr.aria-label]="profile.firstName + ' ' + profile.lastName">
+        <span class="line" aria-hidden="true"><span>{{ profile.firstName }}</span></span>
+        <span class="line" aria-hidden="true"><span class="grad-text">{{ profile.lastName }}</span></span>
+      </h1>
+
+      <app-terminal class="shell" />
+
+      <p class="bio">{{ profile.bio }}</p>
+
+      <div class="actions">
+        <a class="btn primary" [href]="profile.resume" download>
+          Download Resume
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v12M6 11l6 6 6-6M5 20h14" />
+          </svg>
+        </a>
+        <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener">
+          LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
+        <a class="btn" [href]="profile.github" target="_blank" rel="noopener">
+          GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
       </div>
+    </div>
+
+    <div class="portrait" [appTilt]="7">
+      <div class="ring"></div>
+      <div class="photo">
+        <img [src]="profile.photo" [alt]="profile.firstName + ' ' + profile.lastName" width="600" height="826" fetchpriority="high" />
+      </div>
+      <div class="badge top">
+        <span class="pulse"></span>
+        Software Engineer-AI
+      </div>
+      <div class="badge bottom mono">AIR 3112 · GATE-CS 2022</div>
     </div>
   </div>
+
+  <ul class="stats">
+    @for (stat of stats; track stat.label; let i = $index) {
+      <li class="card" [appTilt]="0" [appReveal]="i * 90">
+        <strong>
+          @if (stat.text) {
+            {{ stat.text }}
+          } @else {
+            {{ stat.prefix }}<span [appCountUp]="stat.value" [decimals]="stat.decimals ?? 0"></span>{{ stat.suffix }}
+          }
+        </strong>
+        <span>{{ stat.label }}</span>
+      </li>
+    }
+  </ul>
+
+  <a class="scroll-cue mono" href="#journey" (click)="go($event, 'journey')">
+    <span class="mouse"></span>
+    scroll
+  </a>
 </section>
 
-<section class="timeline-section">
-  <h2>My Journey through the Dawn and Dust</h2>
-  <p class="intro">Let's travel through the milestones that shaped my career:</p>
-  <div class="timeline-wrapper" #timelineWrapper>
-    <div class="timeline-line">
-      <div class="progress-bar"></div>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item" *ngFor="let item of timelineData; let last = last" #timelineItem>
-        <div class="milestone">
-          <div class="milestone-dot"></div>
-          <div class="milestone-connector" [class.hidden]="last"></div>
-          <div class="milestone-date">{{ item.date | date:'MMM yyyy' }}</div>
-        </div>
-        <div class="card" @timelineAnimation>
-          <div class="card-content">
-            <div class="card-header">
-              <img [src]="'assets/images/' + item.img" [alt]="item.title">
-              <h3>{{ item.title }}</h3>
+<div class="marquee" aria-label="Technologies I work with">
+  <div class="track">
+    @for (copy of [0, 1]; track copy) {
+      <ul [attr.aria-hidden]="copy === 1 ? 'true' : null">
+        @for (tech of stack; track tech) {
+          <li>{{ tech }}</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+<app-ide />
+
+<section id="journey" class="section journey">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><i>$</i> git log --reverse journey</span>
+    <h2>My Journey through the <em>Dawn and Dust</em></h2>
+    <p>Let's travel through the milestones that shaped my career:</p>
+  </header>
+
+  <div class="timeline" appScrollProgress>
+    <div class="rail" aria-hidden="true"><i></i></div>
+
+    <ol>
+      @for (item of journey; track item.title; let i = $index) {
+        <li [class.flip]="i % 2 === 1">
+          <article class="card" [appTilt]="4" appReveal>
+            <div class="top">
+              <span class="logo"><img [src]="'assets/images/' + item.img" [alt]="item.title" loading="lazy" /></span>
+              <span class="period mono">{{ item.period }}</span>
             </div>
-            <div class="card-body">
-              <p>{{ item.description }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </article>
+          <span class="node" aria-hidden="true"></span>
+          <span class="ghost mono" aria-hidden="true" appReveal>{{ item.period }}</span>
+        </li>
+      }
+    </ol>
   </div>
 </section>

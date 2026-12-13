@@ -1,4 +1,20 @@
-<app-header></app-header>
+<app-background />
+<app-header />
+
 <main>
-  <router-outlet></router-outlet>
+  <app-home />
+  <app-career />
+  <app-achievements />
+  <app-projects />
+  <app-coding-profile />
+  <app-education />
+  <app-interests />
+  <app-contact />
 </main>
+
+<app-status-bar />
+<app-command-palette />
+
+@if (ui.toast(); as message) {
+  <div class="toast" role="status">{{ message }}</div>
+}

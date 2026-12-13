@@ -1,53 +1,17 @@
-<section class="interests">
-  <h2>My Interests</h2>
-  <div class="interest-grid">
-    <div class="interest card" #interestCard
-         [@cardHover]="hoverStates[0] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(0, true)"
-         (mouseleave)="setHoverState(0, false)"
-         (touchstart)="setHoverState(0, true)"
-         (touchend)="setHoverState(0, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/ailogo.jpg" alt="AI" class="spin-on-hover">
-      </div>
-      <h3>Artificial Intelligence</h3>
-      <p>Exploring various AI/ML developments specially computer vision and machine learning innovations for Intelligent Systems.</p>
-    </div>
-    <div class="interest card" #interestCard
-         [@cardHover]="hoverStates[1] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(1, true)"
-         (mouseleave)="setHoverState(1, false)"
-         (touchstart)="setHoverState(1, true)"
-         (touchend)="setHoverState(1, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/codinglogo.jpg" alt="Coding" class="spin-on-hover">
-      </div>
-      <h3>Software Development</h3>
-      <p>Building scalable apps with backend comprising Java, .NET, Python and fronend with Angular.</p>
-    </div>
-    <div class="interest card" #interestCard
-         [@cardHover]="hoverStates[1] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(1, true)"
-         (mouseleave)="setHoverState(1, false)"
-         (touchstart)="setHoverState(1, true)"
-         (touchend)="setHoverState(1, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/systemdesign.jpg" alt="System Design" class="spin-on-hover">
-      </div>
-      <h3>Robust System Architecture Design</h3>
-      <p>Exploring robust solutions for system architectures and designing based on use cases.</p>
-    </div>
-    <div class="interest card" #interestCard
-         [@cardHover]="hoverStates[2] ? 'hovered' : 'default'"
-         (mouseenter)="setHoverState(2, true)"
-         (mouseleave)="setHoverState(2, false)"
-         (touchstart)="setHoverState(2, true)"
-         (touchend)="setHoverState(2, false)">
-      <div class="image-wrapper">
-        <img src="assets/images/cloudlogo.png" alt="Cloud Computing Services" class="spin-on-hover">
-      </div>
-      <h3>Cloud Computing Services</h3>
-      <p>Streamlining deployments and orchestrations workflows with Docker and Kubernetes.</p>
-    </div>
+<section id="interests" class="section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><i>$</i> echo $INTERESTS</span>
+    <h2>My <em>Interests</em></h2>
+  </header>
+
+  <div class="grid">
+    @for (item of interests; track item.title; let i = $index) {
+      <article class="card" [appTilt]="6" [appReveal]="i * 90">
+        <span class="logo"><img [src]="'assets/images/' + item.img" [alt]="item.alt" loading="lazy" /></span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="count mono" aria-hidden="true">0{{ i + 1 }}</span>
+      </article>
+    }
   </div>
 </section>

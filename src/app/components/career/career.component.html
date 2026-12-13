@@ -1,30 +1,48 @@
-<section class="career">
-  <h2>My Career</h2>
-  <div class="career-wrapper" #careerWrapper>
-    <div class="timeline-line">
-      <div class="progress-bar"></div>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item" *ngFor="let role of roles; let last = last" #timelineItem>
-        <div class="milestone">
-          <div class="milestone-dot"></div>
-          <div class="milestone-connector" [class.hidden]="last"></div>
-          <div class="milestone-date">{{ role.date }}</div>
+<section id="career" class="section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><i>$</i> cat career.md</span>
+    <h2>My <em>Career</em></h2>
+  </header>
+
+  <div class="layout">
+    <aside class="company card" [appTilt]="0" appReveal>
+      <span class="logo"><img [src]="company.logo" [alt]="company.name" /></span>
+      <h3>{{ company.name }}</h3>
+      <p class="mono">{{ company.span }}</p>
+      <dl>
+        <div>
+          <dt>Multiple</dt>
+          <dd>roles</dd>
         </div>
-        <div class="card" @timelineAnimation>
-          <div class="card-content">
-            <div class="card-header">
-              <img src="assets/images/tsslogo.jpg" alt="TSS Consultancy">
-              <h3>{{ role.title }}</h3>
+        <div>
+          <dt>{{ roles[0].title }}</dt>
+          <dd>current</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div class="roles" appScrollProgress>
+      <div class="rail" aria-hidden="true"><i></i></div>
+
+      @for (role of roles; track role.date) {
+        <article class="role" appReveal>
+          <span class="node" [class.live]="role.current" aria-hidden="true"></span>
+          <div class="card" [appTilt]="0">
+            <div class="meta">
+              <span class="date mono">{{ role.date }}</span>
+              @if (role.current) {
+                <span class="now">Now</span>
+              }
             </div>
-            <div class="card-body">
-              <ul>
-                <li *ngFor="let point of role.description">{{ point }}</li>
-              </ul>
-            </div>
+            <h3>{{ role.title }}</h3>
+            <ul>
+              @for (point of role.description; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
           </div>
-        </div>
-      </div>
+        </article>
+      }
     </div>
   </div>
 </section>

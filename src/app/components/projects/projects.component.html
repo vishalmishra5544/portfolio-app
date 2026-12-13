@@ -1,13 +1,23 @@
-<section class="projects">
-    <h2>My Projects</h2>
-    <div class="project-grid">
-      <div class="project card" @cardAnimation>
-        <h3><a href="https://github.com/vishalmishra5544/MY_E-Classroom" target = "_blank">My E-Classroom</a></h3>
-        <p>Crafted a learning management system(LMS) to facilitate online teaching and learning along with online quiz test feature.</p>
-      </div>
-      <div class="project card" @cardAnimation>
-        <h3><a href="https://vishalmishra5544.github.io/mymedihelper-.github.io/" target = "_blank">My Medi Helper</a></h3>
-        <p>Developed a e-pharma software system to allow fetching local shops details,medicine details via entering just pincode</p>
-      </div>            
-    </div>
-  </section>
+<section id="projects" class="section">
+  <header class="section-head" appReveal>
+    <span class="eyebrow"><i>$</i> git clone projects</span>
+    <h2>My <em>Projects</em></h2>
+  </header>
+
+  <div class="grid">
+    @for (project of projects; track project.url; let i = $index) {
+      <a class="card" [href]="project.url" target="_blank" rel="noopener" [appTilt]="4" [appReveal]="i * 120">
+        <span class="index mono" aria-hidden="true">0{{ i + 1 }}</span>
+        <span class="kind mono">{{ project.kind }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <span class="open">
+          Open project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </span>
+      </a>
+    }
+  </div>
+</section>

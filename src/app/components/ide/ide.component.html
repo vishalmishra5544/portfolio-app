@@ -1,0 +1,43 @@
+<section class="section ide-section" aria-label="About me, as code">
+  <div class="window" appReveal>
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="title mono">vishal.ts — portfolio</span>
+    </div>
+
+    <div class="workbench">
+      <nav class="explorer mono" aria-label="Jump to a section">
+        <p>EXPLORER</p>
+        <span class="folder">▾ portfolio</span>
+        <span class="file open">vishal.ts</span>
+        @for (file of files; track file.id) {
+          <button type="button" class="file" (click)="ui.scrollTo(file.id)">{{ file.name }}</button>
+        }
+      </nav>
+
+      <div class="main">
+        <div class="tabs mono" aria-hidden="true">
+          <span class="tab active">vishal.ts</span>
+          <span class="tab">README.md</span>
+        </div>
+
+        <pre class="code mono"><code>@for (line of lines; track $index) {<span class="line">@for (token of line; track $index) {<span [class]="token.kind">{{ token.text }}</span>}</span>}</code></pre>
+
+        <div class="panel mono">
+          <div class="panel-tabs" aria-hidden="true"><span>PROBLEMS</span><span>OUTPUT</span><span class="active">TERMINAL</span></div>
+          <p><span class="ps1">vishal&#64;portfolio</span>:<span class="dir">~/career</span>$ git log --oneline</p>
+          @for (commit of commits; track commit.hash) {
+            <p class="commit">
+              <span class="hash">{{ commit.hash }}</span>
+              @if (commit.head) {
+                <span class="head">(HEAD -> main)</span>
+              }
+              {{ commit.title }} <span class="date">· {{ commit.date }}</span>
+            </p>
+          }
+          <p><span class="ps1">vishal&#64;portfolio</span>:<span class="dir">~/career</span>$ <span class="caret"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

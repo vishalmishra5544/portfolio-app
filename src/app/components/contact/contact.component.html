@@ -1,25 +1,47 @@
-<section class="contact" @gridAnimation>
-    <h2>Contact Me</h2>
-    <div class="contact-info">
-      <div class="contact-item card">
-        <img src="assets/images/emaillogo.jpg" alt="Email">
-        <p><a href="mailto:vishalmishra5544&#64;gmail.com">E-MAIL</a></p>
-      </div>
-      <div class="contact-item card">
-        <img src="assets/images/linkedin.png" alt="LinkedIn">
-        <p><a href="https://linkedin.com/in/vishal-mishra-30219917a" target="_blank">LinkedIn</a></p>
-      </div>
-       <div class="contact-item card">
-        <img src="assets/images/instagram.jpg" alt="Instagram">
-        <p><a href="https://www.instagram.com/vishalmishra5544" target="_blank">Instagram</a></p>
-      </div>
-      <div class="contact-item card">
-        <img src="assets/images/github.png" alt="GitHub">
-        <p><a href="https://github.com/vishalmishra5544" target="_blank">GitHub</a></p>
-      </div>
-       <div class="contact-item card">
-        <img src="assets/images/peerlist.jpg" alt="Peerlist">
-        <p><a href="https://peerlist.io/vishalmishra54" target="_blank">Peerlist</a></p>
-      </div>
+<section id="contact" class="section">
+  <div class="panel card" [appTilt]="0" appReveal>
+    <header class="section-head">
+      <span class="eyebrow"><i>$</i> ./contact.sh --say-hello</span>
+      <h2>Contact <em>Me</em></h2>
+      <p>Let’s geek out over code together! 🤝</p>
+    </header>
+
+    <div class="mail">
+      <a class="address" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      <button type="button" class="btn" (click)="ui.copyEmail()">
+        Copy
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2.5" />
+          <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" />
+        </svg>
+      </button>
     </div>
-  </section>
+
+    <ul class="links">
+      @for (contact of contacts; track contact.label; let i = $index) {
+        <li [appReveal]="i * 70">
+          <a
+            [href]="contact.url"
+            [attr.target]="contact.url.startsWith('mailto:') ? null : '_blank'"
+            [attr.rel]="contact.url.startsWith('mailto:') ? null : 'noopener'"
+          >
+            <span class="logo"><img [src]="'assets/images/' + contact.img" [alt]="contact.label" loading="lazy" /></span>
+            <span class="text">
+              <strong>{{ contact.label }}</strong>
+              <small class="mono">{{ contact.handle }}</small>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>© {{ year }} {{ profile.firstName }} {{ profile.lastName }}</span>
+  <span class="hint">Press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere</span>
+  <a href="#home" (click)="toTop($event)">Back to top ↑</a>
+</footer>
