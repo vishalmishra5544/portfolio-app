@@ -37,7 +37,13 @@
             <h3>{{ role.title }}</h3>
             <ul>
               @for (point of role.description; track point) {
-                <li>{{ point }}</li>
+                <li>
+                  @if (isLinkDescription(point)) {
+                    {{ point.prefix }}<a [href]="point.url" target="_blank" rel="noopener">{{ point.label }}</a>{{ point.suffix }}
+                  } @else {
+                    {{ point }}
+                  }
+                </li>
               }
             </ul>
           </div>
