@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vishal Mishra | Portfolio</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // GitHub Pages serves this for unknown paths. The site is a single page, so send
+    // old page URLs (e.g. /portfolio-app/career) to the matching section (/portfolio-app/#career).
+    (function () {
+      var sections = ['career', 'achievements', 'projects', 'coding-profile', 'education', 'interests', 'contact', 'journey'];
+      var parts = location.pathname.split('/').filter(Boolean);
+      var last = parts[parts.length - 1] || '';
+      // Project sites live under /<repo>/; keep that first segment as the base.
+      var onGithubPages = /\.github\.io$/.test(location.hostname);
+      var base = onGithubPages && parts.length ? '/' + parts[0] + '/' : '/';
+      location.replace(base + (sections.indexOf(last) !== -1 ? '#' + last : ''));
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="./">the portfolio</a>…</p>
+</body>
+</html>
