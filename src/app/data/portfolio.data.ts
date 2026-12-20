@@ -13,6 +13,13 @@ export interface Metric {
   label: string;
 }
 
+export interface RoleDescriptionLink {
+  prefix: string;
+  label: string;
+  url: string;
+  suffix: string;
+}
+
 export const NAV_LINKS: NavLink[] = [
   { id: 'home', label: 'Home' },
   { id: 'career', label: 'Career' },
@@ -149,7 +156,13 @@ export const ROLES = [
     title: 'Software Engineer-AI',
     current: true,
     description: [
-      'Developing AI based Onboarding Solutions with Various Integrations involving CKYC, DIGILOCKER, NPCI.etc',
+      {
+        prefix: 'Building ',
+        label: 'Screenzaa',
+        url: 'https://screenzaa.in',
+        suffix: ' - One stop solution for due diligence comprising trusted identity check & background verification platform.',
+      },
+      'Designed & Developed AI based Onboarding Solutions with Various Integrations involving CKYC, DIGILOCKER, NPCI.etc',
       'Worked on various Whatsapp Business API based End to End solutions to enable Digital Onboarding Journey via Whatsapp Bot.',
     ],
   },

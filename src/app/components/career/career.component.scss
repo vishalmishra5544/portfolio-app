@@ -142,6 +142,16 @@
     color: var(--muted);
     font-size: 0.96rem;
 
+    a {
+      color: var(--a1);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+
+      &:hover {
+        color: var(--a2);
+      }
+    }
+
     &::before {
       content: '';
       position: absolute;
