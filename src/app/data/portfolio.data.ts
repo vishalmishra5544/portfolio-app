@@ -162,7 +162,7 @@ export const ROLES = [
         url: 'https://screenzaa.in',
         suffix: ' - One stop solution for due diligence comprising trusted identity check & background verification platform.',
       },
-      'Designed & Developed AI based Onboarding Solutions with Various Integrations involving CKYC, DIGILOCKER, NPCI.etc',
+      'Designed & Developed AI based Onboarding Solutions with Various Integrations involving CKYC, DIGILOCKER, NPCI, etc.',
       'Worked on various Whatsapp Business API based End to End solutions to enable Digital Onboarding Journey via Whatsapp Bot.',
     ],
   },
@@ -194,9 +194,9 @@ export const ROLES = [
     title: 'Software Engineer Intern',
     current: false,
     description: [
-      'Developed Desktop based applications from scratch using WinForm in c#,.Net',
+      'Developed Desktop based applications from scratch using WinForms in C# and .NET',
       'Integrated with Sql Server Database connection',
-      'Generated outputs via excel/pdf.etc for visualization of data.',
+      'Generated outputs via Excel, PDF, etc. for visualization of data.',
     ],
   },
 ];
@@ -211,7 +211,7 @@ export const ACHIEVEMENTS: {
 }[] = [
   {
     img: 'softwareengineering.png',
-    alt: 'Job Offers',
+    alt: 'Software engineering job offers',
     title: 'Secured Multiple Software Engineering Offers',
     description: 'Earned offers from TSS Consultancy, MindStix, HexaWare, and TCS for Software Engineering roles.',
     metric: { value: 0, text: 'Multiple', label: 'offers' },
@@ -219,7 +219,7 @@ export const ACHIEVEMENTS: {
   },
   {
     img: 'graduation.jpg',
-    alt: 'Graduation completed',
+    alt: 'Graduation in B.E. Computer Engineering',
     title: 'Graduated with a 9.6 GPA in B.E in Computer Engineering from Mumbai University',
     description:
       'Completed B.E. in Computer Engineering (2019-2023) with a consistent 9.6 GPA across all semesters from Atharva College of Engineering affiliated with Mumbai University.',
@@ -228,14 +228,14 @@ export const ACHIEVEMENTS: {
   },
   {
     img: 'gatelogo.jpg',
-    alt: 'GATE',
+    alt: 'GATE exam logo',
     title: 'Secured AIR-3112 in GATE-CS 2022',
     description: 'Achieved All India Rank 3112 in GATE-Computer Science during my third year of B.E. in 2022.',
     metric: { prefix: 'AIR ', value: 3112, label: 'GATE-CS 2022' },
   },
   {
     img: 'programming.jpg',
-    alt: 'Programming',
+    alt: 'Programming and DSA problem solving',
     title: 'Solved 500+ Programming DSA Problems',
     description:
       'Completed over 500 DSA problems on platforms like GeeksForGeeks, LeetCode, CodeForces, CodeChef, and HackerRank.',
@@ -243,7 +243,7 @@ export const ACHIEVEMENTS: {
   },
   {
     img: 'gfglogo.jpg',
-    alt: 'GFG',
+    alt: 'GeeksForGeeks logo',
     title: 'Ranked Top 2 on GFG Practice Platform',
     description:
       'Climbed to the top 2 institute rank on GeeksForGeeks Practice through consistent DSA problem-solving.',
@@ -251,21 +251,21 @@ export const ACHIEVEMENTS: {
   },
   {
     img: 'examlogo.jpg',
-    alt: 'Exams',
+    alt: 'Engineering entrance exams',
     title: 'Cleared JEE-Mains, MHT-CET, and Appeared for JEE-Advanced',
     description: 'Passed JEE-Mains (90th percentile), MHT-CET (95th percentile), and appeared for JEE-Advanced.',
     metric: { value: 95, suffix: 'th', label: 'percentile · MHT-CET' },
   },
   {
     img: 'maharashtraboard.jpg',
-    alt: 'HSC',
+    alt: 'Maharashtra State Board logo, H.S.C. (12th)',
     title: 'Scored 79.38% in 12th (H.S.C) Boards',
     description: 'Achieved 79.38% in 12th (H.S.C) Boards in Science stream, with 92% in Mathematics.',
     metric: { value: 79.38, decimals: 2, suffix: '%', label: 'H.S.C · 12th' },
   },
   {
     img: 'maharashtraboard.jpg',
-    alt: 'SSC',
+    alt: 'Maharashtra State Board logo, S.S.C. (10th)',
     title: 'Scored 93.20% in 10th (S.S.C) Boards',
     description: 'Attained 93.20% in 10th (S.S.C) Boards examination.',
     metric: { value: 93.2, decimals: 2, suffix: '%', label: 'S.S.C · 10th' },
@@ -278,14 +278,14 @@ export const PROJECTS = [
     url: 'https://github.com/vishalmishra5544/MY_E-Classroom',
     kind: 'GitHub repository',
     description:
-      'Crafted a learning management system(LMS) to facilitate online teaching and learning along with online quiz test feature.',
+      'Crafted a learning management system (LMS) for online teaching and learning, with an online quiz feature.',
   },
   {
     title: 'My Medi Helper',
     url: 'https://vishalmishra5544.github.io/mymedihelper-.github.io/',
     kind: 'Live site',
     description:
-      'Developed a e-pharma software system to allow fetching local shops details,medicine details via entering just pincode',
+      'Developed an e-pharmacy system that finds local medical shops and medicine details from just a pincode.',
   },
 ];
 
@@ -300,7 +300,7 @@ export const CODING_PROFILES: {
     name: 'GeeksForGeeks',
     url: 'https://www.geeksforgeeks.org/user/vishalmishra5544/',
     img: 'gfglogo.jpg',
-    description: 'Max Contest rating 1733.Ranked top 2 in institute level ranking.',
+    description: 'Max Contest rating 1733. Ranked top 2 at institute level.',
     metric: { value: 1733, label: 'max contest rating' },
   },
   {
@@ -314,7 +314,7 @@ export const CODING_PROFILES: {
     name: 'HackerRank',
     url: 'https://www.hackerrank.com/profile/vishalmishra5544',
     img: 'hackerranklogo.png',
-    description: '5⭐ in Problem Solving in C++,Java.',
+    description: '5⭐ in Problem Solving in C++ and Java.',
     metric: { value: 5, suffix: '★', label: 'problem solving' },
   },
   {
@@ -336,7 +336,7 @@ export const CODING_PROFILES: {
 export const EDUCATION = [
   {
     img: 'university.jpg',
-    alt: 'University',
+    alt: 'Atharva College, Mumbai University',
     degree: 'B.E. Computer Engineering',
     school: 'Atharva College, Mumbai',
     years: '2019-2023',
@@ -344,7 +344,7 @@ export const EDUCATION = [
   },
   {
     img: 'college.jpg',
-    alt: 'College',
+    alt: 'Navneet Jr. College, Mumbai',
     degree: 'H.S.C. (12th)',
     school: 'Navneet Jr. College, Mumbai',
     years: '2018-2019',
@@ -352,7 +352,7 @@ export const EDUCATION = [
   },
   {
     img: 'school.jpg',
-    alt: 'School',
+    alt: 'Manav Mandir High School, Mumbai',
     degree: 'S.S.C. (10th)',
     school: 'Manav Mandir High School, Mumbai',
     years: '2016-2017',
@@ -363,26 +363,26 @@ export const EDUCATION = [
 export const INTERESTS = [
   {
     img: 'ailogo.jpg',
-    alt: 'AI',
+    alt: 'Artificial intelligence illustration',
     title: 'Artificial Intelligence',
     description:
       'Exploring various AI/ML developments specially computer vision and machine learning innovations for Intelligent Systems.',
   },
   {
     img: 'codinglogo.jpg',
-    alt: 'Coding',
+    alt: 'Software development illustration',
     title: 'Software Development',
     description: 'Building scalable apps with backend comprising Java, .NET, Python and frontend with Angular.',
   },
   {
     img: 'systemdesign.jpg',
-    alt: 'System Design',
+    alt: 'System design illustration',
     title: 'Robust System Architecture Design',
     description: 'Exploring robust solutions for system architectures and designing based on use cases.',
   },
   {
     img: 'cloudlogo.png',
-    alt: 'Cloud Computing Services',
+    alt: 'Cloud computing illustration',
     title: 'Cloud Computing Services',
     description: 'Streamlining deployments and orchestrations workflows with Docker and Kubernetes.',
   },

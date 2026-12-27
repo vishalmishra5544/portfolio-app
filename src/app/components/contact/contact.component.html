@@ -25,7 +25,7 @@
             [attr.target]="contact.url.startsWith('mailto:') ? null : '_blank'"
             [attr.rel]="contact.url.startsWith('mailto:') ? null : 'noopener'"
           >
-            <span class="logo"><img [src]="'assets/images/' + contact.img" [alt]="contact.label" loading="lazy" /></span>
+            <span class="logo"><img [src]="'assets/images/' + contact.img" [alt]="contact.label + ' icon'" loading="lazy" /></span>
             <span class="text">
               <strong>{{ contact.label }}</strong>
               <small class="mono">{{ contact.handle }}</small>

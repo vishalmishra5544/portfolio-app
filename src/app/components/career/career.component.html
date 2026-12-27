@@ -6,7 +6,7 @@
 
   <div class="layout">
     <aside class="company card" [appTilt]="0" appReveal>
-      <span class="logo"><img [src]="company.logo" [alt]="company.name" /></span>
+      <span class="logo"><img [src]="company.logo" [alt]="company.name + ' logo'" loading="lazy" /></span>
       <h3>{{ company.name }}</h3>
       <p class="mono">{{ company.span }}</p>
       <dl>
